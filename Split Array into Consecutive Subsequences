@@ -1,0 +1,30 @@
+class Solution {
+    public boolean isPossible(int[] nums) {
+        Map<Integer, PriorityQueue<Integer>> d = new HashMap<>();
+
+        for(int currentNum : nums){
+            if(d.containsKey(currentNum-1)){
+
+                PriorityQueue<Integer> prev = d.get(currentNum-1);
+                int shortestLen = prev.poll();
+                d.computeIfAbsent(currentNum, k -> new PriorityQueue<>()).offer(shortestLen+1);
+
+                if(prev.isEmpty()){
+                    d.remove(currentNum-1);
+                }
+            }
+            else{
+                d.computeIfAbsent(currentNum, k -> new PriorityQueue<>()).offer(1);
+            }
+        }
+
+        for(int key : d.keySet()){
+            PriorityQueue<Integer> pq = d.get(key);
+            while(!pq.isEmpty()){
+                int n = pq.poll();
+                if(n < 3) return false;
+            }
+        }
+        return true;
+    }
+}
